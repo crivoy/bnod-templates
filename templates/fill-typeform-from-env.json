@@ -1,0 +1,74 @@
+{
+  "format": "autima-workflow",
+  "formatVersion": 1,
+  "name": "Fill a Typeform — email + name from env",
+  "description": "Open a Typeform URL stored in env.TYPEFORM_URL, fill name and email fields from env variables, advance.",
+  "tags": ["forms", "typeform", "env"],
+  "steps": [
+    {
+      "id": "s1-trigger",
+      "type": "manual_trigger",
+      "name": "Manual",
+      "data": { "inputs": [], "targetTab": "new" },
+      "next": ["s2-navigate"],
+      "position": { "x": 250, "y": 50 }
+    },
+    {
+      "id": "s2-navigate",
+      "type": "navigate",
+      "name": "Open the Typeform URL",
+      "data": { "url": "{{env.TYPEFORM_URL}}" },
+      "next": ["s3-wait"],
+      "position": { "x": 250, "y": 150 }
+    },
+    {
+      "id": "s3-wait",
+      "type": "wait_for",
+      "name": "Wait for the first input",
+      "data": { "selector": "input:not([type=\"hidden\"])", "state": "visible", "timeoutMs": 15000, "matchFirst": true },
+      "next": ["s4-name"],
+      "position": { "x": 250, "y": 250 }
+    },
+    {
+      "id": "s4-name",
+      "type": "input",
+      "name": "Type the name",
+      "data": {
+        "selector": "input[type=\"text\"]",
+        "value": "{{env.FORM_NAME}}",
+        "matchFirst": true
+      },
+      "next": ["s5-advance"],
+      "position": { "x": 250, "y": 350 }
+    },
+    {
+      "id": "s5-advance",
+      "type": "press_key",
+      "name": "Advance to next field",
+      "data": { "key": "Enter" },
+      "next": ["s6-email"],
+      "position": { "x": 250, "y": 450 }
+    },
+    {
+      "id": "s6-email",
+      "type": "input",
+      "name": "Type the email",
+      "data": {
+        "selector": "input[type=\"email\"]",
+        "value": "{{env.FORM_EMAIL}}",
+        "isSensitive": false,
+        "matchFirst": true
+      },
+      "next": ["s7-submit"],
+      "position": { "x": 250, "y": 550 }
+    },
+    {
+      "id": "s7-submit",
+      "type": "press_key",
+      "name": "Submit",
+      "data": { "key": "Enter" },
+      "next": [],
+      "position": { "x": 250, "y": 650 }
+    }
+  ]
+}

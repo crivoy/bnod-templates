@@ -1,0 +1,42 @@
+{
+  "format": "autima-workflow",
+  "formatVersion": 1,
+  "name": "Daily uptime check with desktop notification",
+  "description": "Every morning at 9:00 ping a URL via HTTP GET, show a desktop notification with the status code.",
+  "tags": ["cron", "uptime", "notification"],
+  "steps": [
+    {
+      "id": "s1-trigger",
+      "type": "schedule_trigger",
+      "name": "Every morning at 9:00",
+      "data": { "mode": "cron", "cron": "0 9 * * *" },
+      "next": ["s2-http"],
+      "position": { "x": 250, "y": 50 }
+    },
+    {
+      "id": "s2-http",
+      "type": "http_request",
+      "name": "GET the URL",
+      "data": {
+        "method": "GET",
+        "url": "{{env.UPTIME_URL}}",
+        "timeoutMs": 10000,
+        "failOnHttpError": false,
+        "responseType": "auto"
+      },
+      "next": ["s3-notify"],
+      "position": { "x": 250, "y": 150 }
+    },
+    {
+      "id": "s3-notify",
+      "type": "notification",
+      "name": "Notify with status",
+      "data": {
+        "title": "Uptime check",
+        "message": "Status: {{$('GET the URL').status}}"
+      },
+      "next": [],
+      "position": { "x": 250, "y": 250 }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "format": "autima-workflow",
+  "formatVersion": 1,
+  "name": "GitHub repo — stars / forks / issues",
+  "description": "Hit api.github.com for a given owner/repo and log stars, forks, open issues. Uses the public REST API (no auth needed for read).",
+  "tags": ["github", "api", "stars"],
+  "steps": [
+    {
+      "id": "s1-trigger",
+      "type": "manual_trigger",
+      "name": "Manual",
+      "data": {
+        "inputs": [
+          { "name": "owner", "type": "string", "label": "Owner",  "default": "AutomaApp" },
+          { "name": "repo",  "type": "string", "label": "Repo",   "default": "automa" }
+        ]
+      },
+      "next": ["s2-fetch"],
+      "position": { "x": 250, "y": 50 }
+    },
+    {
+      "id": "s2-fetch",
+      "type": "http_request",
+      "name": "GET repo metadata",
+      "data": {
+        "method": "GET",
+        "url": "https://api.github.com/repos/{{vars.input.owner}}/{{vars.input.repo}}",
+        "headers": [{ "key": "Accept", "value": "application/vnd.github+json" }],
+        "timeoutMs": 10000,
+        "responseType": "json"
+      },
+      "next": ["s3-log"],
+      "position": { "x": 250, "y": 150 }
+    },
+    {
+      "id": "s3-log",
+      "type": "log_data",
+      "name": "Log stars / forks / issues",
+      "data": {
+        "source": "{{vars.input.owner}}/{{vars.input.repo}} — stars={{$('GET repo metadata').body.stargazers_count}} forks={{$('GET repo metadata').body.forks_count}} open_issues={{$('GET repo metadata').body.open_issues_count}}",
+        "label": "github"
+      },
+      "next": [],
+      "position": { "x": 250, "y": 250 }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "format": "autima-workflow",
+  "formatVersion": 1,
+  "name": "Screenshot two URLs to disk",
+  "description": "Open two URLs in new tabs, capture each as PNG, save to disk. Tabs stay open. Adapt the URL list to your monitoring set.",
+  "tags": ["screenshot", "monitoring", "tabs"],
+  "steps": [
+    {
+      "id": "s1-trigger",
+      "type": "manual_trigger",
+      "name": "Manual",
+      "data": { "inputs": [], "targetTab": "new" },
+      "next": ["s2-tab-a"],
+      "position": { "x": 250, "y": 50 }
+    },
+    {
+      "id": "s2-tab-a",
+      "type": "new_tab",
+      "name": "Open example.com",
+      "data": { "url": "https://example.com" },
+      "next": ["s3-wait-a"],
+      "position": { "x": 250, "y": 150 }
+    },
+    {
+      "id": "s3-wait-a",
+      "type": "wait_for",
+      "name": "Wait for example.com to settle",
+      "data": { "selector": "h1", "state": "visible" },
+      "next": ["s4-shot-a"],
+      "position": { "x": 250, "y": 250 }
+    },
+    {
+      "id": "s4-shot-a",
+      "type": "take_screenshot",
+      "name": "Capture example.com",
+      "data": { "as": "shot_a" },
+      "next": ["s5-save-a"],
+      "position": { "x": 250, "y": 350 }
+    },
+    {
+      "id": "s5-save-a",
+      "type": "save_file",
+      "name": "Save example.com PNG",
+      "data": { "source": "{{$('Capture example.com').dataUrl}}", "filename": "example.png" },
+      "next": ["s6-tab-b"],
+      "position": { "x": 250, "y": 450 }
+    },
+    {
+      "id": "s6-tab-b",
+      "type": "new_tab",
+      "name": "Open example.org",
+      "data": { "url": "https://example.org" },
+      "next": ["s7-wait-b"],
+      "position": { "x": 250, "y": 550 }
+    },
+    {
+      "id": "s7-wait-b",
+      "type": "wait_for",
+      "name": "Wait for example.org",
+      "data": { "selector": "h1", "state": "visible", "timeoutMs": 15000 },
+      "next": ["s8-shot-b"],
+      "position": { "x": 250, "y": 650 }
+    },
+    {
+      "id": "s8-shot-b",
+      "type": "take_screenshot",
+      "name": "Capture example.org",
+      "data": { "as": "shot_b" },
+      "next": ["s9-save-b"],
+      "position": { "x": 250, "y": 750 }
+    },
+    {
+      "id": "s9-save-b",
+      "type": "save_file",
+      "name": "Save example.org PNG",
+      "data": { "source": "{{$('Capture example.org').dataUrl}}", "filename": "example-org.png" },
+      "next": [],
+      "position": { "x": 250, "y": 850 }
+    }
+  ]
+}

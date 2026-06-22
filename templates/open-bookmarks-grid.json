@@ -1,0 +1,49 @@
+{
+  "format": "autima-workflow",
+  "formatVersion": 1,
+  "name": "Open a list of URLs as a tab grid",
+  "description": "Open the canonical 'morning links' set as a 4-tab fan-out from a comma-separated URL list.",
+  "tags": ["tabs", "morning", "grid"],
+  "steps": [
+    {
+      "id": "s1-trigger",
+      "type": "manual_trigger",
+      "name": "Manual",
+      "data": { "inputs": [], "targetTab": "new" },
+      "next": ["s2-a"],
+      "position": { "x": 250, "y": 50 }
+    },
+    {
+      "id": "s2-a",
+      "type": "new_tab",
+      "name": "Open HN",
+      "data": { "url": "https://news.ycombinator.com" },
+      "next": ["s3-b"],
+      "position": { "x": 250, "y": 150 }
+    },
+    {
+      "id": "s3-b",
+      "type": "new_tab",
+      "name": "Open Lobsters",
+      "data": { "url": "https://lobste.rs" },
+      "next": ["s4-c"],
+      "position": { "x": 250, "y": 250 }
+    },
+    {
+      "id": "s4-c",
+      "type": "new_tab",
+      "name": "Open GitHub trending",
+      "data": { "url": "https://github.com/trending" },
+      "next": ["s5-d"],
+      "position": { "x": 250, "y": 350 }
+    },
+    {
+      "id": "s5-d",
+      "type": "new_tab",
+      "name": "Open arXiv cs.AI",
+      "data": { "url": "https://arxiv.org/list/cs.AI/new" },
+      "next": [],
+      "position": { "x": 250, "y": 450 }
+    }
+  ]
+}

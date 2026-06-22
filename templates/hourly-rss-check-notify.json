@@ -1,0 +1,41 @@
+{
+  "format": "autima-workflow",
+  "formatVersion": 1,
+  "name": "Hourly RSS check with notification",
+  "description": "Every hour pull a JSON-feed endpoint (Hacker News best-stories is the default) and pop a desktop notification with the latest item ID. Adapt the endpoint to your feed.",
+  "tags": ["cron", "rss", "monitor"],
+  "steps": [
+    {
+      "id": "s1-trigger",
+      "type": "schedule_trigger",
+      "name": "Every hour",
+      "data": { "mode": "interval", "intervalMs": 3600000 },
+      "next": ["s2-fetch"],
+      "position": { "x": 250, "y": 50 }
+    },
+    {
+      "id": "s2-fetch",
+      "type": "http_request",
+      "name": "GET feed",
+      "data": {
+        "method": "GET",
+        "url": "https://hacker-news.firebaseio.com/v0/beststories.json?limitToFirst=1",
+        "timeoutMs": 10000,
+        "responseType": "json"
+      },
+      "next": ["s3-notify"],
+      "position": { "x": 250, "y": 150 }
+    },
+    {
+      "id": "s3-notify",
+      "type": "notification",
+      "name": "Notify latest item",
+      "data": {
+        "title": "Feed check",
+        "message": "Top item: {{$('GET feed').body}}"
+      },
+      "next": [],
+      "position": { "x": 250, "y": 250 }
+    }
+  ]
+}

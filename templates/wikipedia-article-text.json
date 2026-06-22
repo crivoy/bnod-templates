@@ -1,0 +1,62 @@
+{
+  "format": "autima-workflow",
+  "formatVersion": 1,
+  "name": "Wikipedia — capture article intro",
+  "description": "Open a Wikipedia article URL, capture the article title (h1) and the first body paragraph, log both. Selectors are stable across all language editions.",
+  "tags": ["wikipedia", "scrape", "research"],
+  "steps": [
+    {
+      "id": "s1-trigger",
+      "type": "manual_trigger",
+      "name": "Manual",
+      "data": {
+        "inputs": [
+          { "name": "article", "type": "url", "label": "Article URL", "default": "https://en.wikipedia.org/wiki/Service_worker" }
+        ],
+        "targetTab": "new"
+      },
+      "next": ["s2-nav"],
+      "position": { "x": 250, "y": 50 }
+    },
+    {
+      "id": "s2-nav",
+      "type": "navigate",
+      "name": "Open the article",
+      "data": { "url": "{{vars.input.article}}" },
+      "next": ["s3-wait"],
+      "position": { "x": 250, "y": 150 }
+    },
+    {
+      "id": "s3-wait",
+      "type": "wait_for",
+      "name": "Wait for first paragraph",
+      "data": { "selector": "#firstHeading", "state": "visible" },
+      "next": ["s4-title"],
+      "position": { "x": 250, "y": 250 }
+    },
+    {
+      "id": "s4-title",
+      "type": "get_text",
+      "name": "Capture article title",
+      "data": { "selector": "#firstHeading" },
+      "next": ["s5-intro"],
+      "position": { "x": 250, "y": 350 }
+    },
+    {
+      "id": "s5-intro",
+      "type": "get_text",
+      "name": "Capture first paragraph",
+      "data": { "selector": "#mw-content-text .mw-parser-output > p:not(.mw-empty-elt)", "matchFirst": true },
+      "next": ["s6-log"],
+      "position": { "x": 250, "y": 450 }
+    },
+    {
+      "id": "s6-log",
+      "type": "log_data",
+      "name": "Log both",
+      "data": { "source": "{{$('Capture article title').text}} — {{$('Capture first paragraph').text}}", "label": "wikipedia" },
+      "next": [],
+      "position": { "x": 250, "y": 550 }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "format": "autima-workflow",
+  "formatVersion": 1,
+  "name": "Daily BTC + ETH price → desktop notification",
+  "description": "Every morning at 9:00 hit CoinGecko's public price endpoint and show a desktop notification with BTC and ETH USD prices. No API key, no auth.",
+  "tags": ["cron", "crypto", "notification"],
+  "steps": [
+    {
+      "id": "s1-trigger",
+      "type": "schedule_trigger",
+      "name": "Every morning at 9:00",
+      "data": { "mode": "cron", "cron": "0 9 * * *" },
+      "next": ["s2-fetch"],
+      "position": { "x": 250, "y": 50 }
+    },
+    {
+      "id": "s2-fetch",
+      "type": "http_request",
+      "name": "GET CoinGecko prices",
+      "data": {
+        "method": "GET",
+        "url": "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd",
+        "timeoutMs": 10000,
+        "responseType": "json"
+      },
+      "next": ["s3-notify"],
+      "position": { "x": 250, "y": 150 }
+    },
+    {
+      "id": "s3-notify",
+      "type": "notification",
+      "name": "Notify with prices",
+      "data": {
+        "title": "Crypto morning check",
+        "message": "BTC ${{$('GET CoinGecko prices').body.bitcoin.usd}} · ETH ${{$('GET CoinGecko prices').body.ethereum.usd}}"
+      },
+      "next": [],
+      "position": { "x": 250, "y": 250 }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "format": "autima-workflow",
+  "formatVersion": 1,
+  "name": "JSON feed → CSV exporter",
+  "description": "Fetch a JSON endpoint that returns an array, download as CSV. Default is jsonplaceholder posts (stable demo endpoint, no auth).",
+  "tags": ["json", "csv", "etl"],
+  "steps": [
+    {
+      "id": "s1-trigger",
+      "type": "manual_trigger",
+      "name": "Manual",
+      "data": {
+        "inputs": [
+          { "name": "endpoint", "type": "url",    "label": "JSON endpoint",    "default": "https://jsonplaceholder.typicode.com/posts" },
+          { "name": "outfile",  "type": "string", "label": "Output filename",  "default": "posts.csv" }
+        ]
+      },
+      "next": ["s2-fetch"],
+      "position": { "x": 250, "y": 50 }
+    },
+    {
+      "id": "s2-fetch",
+      "type": "http_request",
+      "name": "Fetch JSON feed",
+      "data": {
+        "method": "GET",
+        "url": "{{vars.input.endpoint}}",
+        "timeoutMs": 10000,
+        "responseType": "json"
+      },
+      "next": ["s3-export"],
+      "position": { "x": 250, "y": 150 }
+    },
+    {
+      "id": "s3-export",
+      "type": "export_data",
+      "name": "Download as CSV",
+      "data": {
+        "source": "{{$('Fetch JSON feed').body}}",
+        "format": "csv",
+        "filename": "{{vars.input.outfile}}"
+      },
+      "next": [],
+      "position": { "x": 250, "y": 250 }
+    }
+  ]
+}

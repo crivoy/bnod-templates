@@ -1,0 +1,81 @@
+{
+  "format": "autima-workflow",
+  "formatVersion": 1,
+  "name": "Open 3 tabs, capture each page H1",
+  "description": "Open three URLs in separate new tabs, capture each page's H1 text into the log. Tabs stay open so you can keep working.",
+  "tags": ["multi-tab", "snapshot", "h1"],
+  "steps": [
+    {
+      "id": "s1-trigger",
+      "type": "manual_trigger",
+      "name": "Manual",
+      "data": { "inputs": [], "targetTab": "new" },
+      "next": ["s2-tab-a"],
+      "position": { "x": 250, "y": 50 }
+    },
+    {
+      "id": "s2-tab-a",
+      "type": "new_tab",
+      "name": "Open example.com",
+      "data": { "url": "https://example.com" },
+      "next": ["s3-wait-a"],
+      "position": { "x": 250, "y": 150 }
+    },
+    {
+      "id": "s3-wait-a",
+      "type": "wait_for",
+      "name": "Wait for H1 on example",
+      "data": { "selector": "h1", "state": "visible" },
+      "next": ["s4-h1-a"],
+      "position": { "x": 250, "y": 250 }
+    },
+    {
+      "id": "s4-h1-a",
+      "type": "get_text",
+      "name": "Capture example H1",
+      "data": { "selector": "h1" },
+      "next": ["s5-log-a"],
+      "position": { "x": 250, "y": 350 }
+    },
+    {
+      "id": "s5-log-a",
+      "type": "log_data",
+      "name": "Log example H1",
+      "data": { "source": "{{$('Capture example H1').text}}", "label": "example.com" },
+      "next": ["s6-tab-b"],
+      "position": { "x": 250, "y": 450 }
+    },
+    {
+      "id": "s6-tab-b",
+      "type": "new_tab",
+      "name": "Open example.org",
+      "data": { "url": "https://example.org" },
+      "next": ["s7-wait-b"],
+      "position": { "x": 250, "y": 550 }
+    },
+    {
+      "id": "s7-wait-b",
+      "type": "wait_for",
+      "name": "Wait for H1 on example.org",
+      "data": { "selector": "h1", "state": "visible", "timeoutMs": 15000 },
+      "next": ["s8-h2-b"],
+      "position": { "x": 250, "y": 650 }
+    },
+    {
+      "id": "s8-h2-b",
+      "type": "get_text",
+      "name": "Capture example.org H1",
+      "data": { "selector": "h1" },
+      "next": ["s9-log-b"],
+      "position": { "x": 250, "y": 750 }
+    },
+    {
+      "id": "s9-log-b",
+      "type": "log_data",
+      "name": "Log example.org H1",
+      "data": { "source": "{{$('Capture example.org H1').text}}", "label": "example.org" },
+      "next": [],
+      "position": { "x": 250, "y": 850 }
+    }
+  ]
+}

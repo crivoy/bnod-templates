@@ -1,0 +1,59 @@
+{
+  "format": "autima-workflow",
+  "formatVersion": 1,
+  "name": "Hacker News — top headlines to CSV",
+  "description": "Open news.ycombinator.com, scrape the top story rows (title + url), download as CSV.",
+  "tags": ["hn", "scrape", "csv"],
+  "steps": [
+    {
+      "id": "s1-trigger",
+      "type": "manual_trigger",
+      "name": "Manual",
+      "data": { "inputs": [], "targetTab": "new" },
+      "next": ["s2-navigate"],
+      "position": { "x": 250, "y": 50 }
+    },
+    {
+      "id": "s2-navigate",
+      "type": "navigate",
+      "name": "Open HN front page",
+      "data": { "url": "https://news.ycombinator.com" },
+      "next": ["s3-wait"],
+      "position": { "x": 250, "y": 150 }
+    },
+    {
+      "id": "s3-wait",
+      "type": "wait_for",
+      "name": "Wait for story rows",
+      "data": { "selector": "tr.athing", "state": "visible", "matchFirst": true },
+      "next": ["s4-scrape"],
+      "position": { "x": 250, "y": 250 }
+    },
+    {
+      "id": "s4-scrape",
+      "type": "scrape_list",
+      "name": "Scrape story rows",
+      "data": {
+        "containerSelector": "tr.athing",
+        "fields": [
+          { "name": "title", "selector": ".titleline > a" },
+          { "name": "url",   "selector": ".titleline > a", "attr": "href" }
+        ]
+      },
+      "next": ["s5-export"],
+      "position": { "x": 250, "y": 350 }
+    },
+    {
+      "id": "s5-export",
+      "type": "export_data",
+      "name": "Download as CSV",
+      "data": {
+        "source": "{{$('Scrape story rows').items}}",
+        "format": "csv",
+        "filename": "hn-headlines.csv"
+      },
+      "next": [],
+      "position": { "x": 250, "y": 450 }
+    }
+  ]
+}

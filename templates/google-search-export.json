@@ -1,0 +1,89 @@
+{
+  "format": "autima-workflow",
+  "formatVersion": 1,
+  "name": "Google search — extract results to JSON",
+  "description": "Type a query into Google Search, scrape result titles and URLs, download as JSON.",
+  "tags": ["google", "search", "json"],
+  "steps": [
+    {
+      "id": "s1-trigger",
+      "type": "manual_trigger",
+      "name": "Manual",
+      "data": {
+        "inputs": [{ "name": "query", "type": "string", "label": "Search query", "default": "site:news.ycombinator.com chrome extension" }],
+        "targetTab": "new"
+      },
+      "next": ["s2-navigate"],
+      "position": { "x": 250, "y": 50 }
+    },
+    {
+      "id": "s2-navigate",
+      "type": "navigate",
+      "name": "Open Google",
+      "data": { "url": "https://www.google.com" },
+      "next": ["s3-wait-input"],
+      "position": { "x": 250, "y": 150 }
+    },
+    {
+      "id": "s3-wait-input",
+      "type": "wait_for",
+      "name": "Wait for search box",
+      "data": { "selector": "textarea[name=\"q\"]", "state": "visible" },
+      "next": ["s4-input"],
+      "position": { "x": 250, "y": 250 }
+    },
+    {
+      "id": "s4-input",
+      "type": "input",
+      "name": "Type the search query",
+      "data": {
+        "selector": "textarea[name=\"q\"]",
+        "value": "{{vars.input.query}}"
+      },
+      "next": ["s5-press"],
+      "position": { "x": 250, "y": 350 }
+    },
+    {
+      "id": "s5-press",
+      "type": "press_key",
+      "name": "Submit with Enter",
+      "data": { "key": "Enter" },
+      "next": ["s6-wait-results"],
+      "position": { "x": 250, "y": 450 }
+    },
+    {
+      "id": "s6-wait-results",
+      "type": "wait_for",
+      "name": "Wait for results to render",
+      "data": { "selector": "#search", "state": "visible", "timeoutMs": 10000 },
+      "next": ["s7-scrape"],
+      "position": { "x": 250, "y": 550 }
+    },
+    {
+      "id": "s7-scrape",
+      "type": "scrape_list",
+      "name": "Scrape result links",
+      "data": {
+        "containerSelector": "#search a:has(h3)",
+        "fields": [
+          { "name": "title", "selector": "h3" },
+          { "name": "url",   "selector": ":scope", "attr": "href" }
+        ]
+      },
+      "next": ["s8-export"],
+      "position": { "x": 250, "y": 650 }
+    },
+    {
+      "id": "s8-export",
+      "type": "export_data",
+      "name": "Download as JSON",
+      "data": {
+        "source": "{{$('Scrape result links').items}}",
+        "format": "json",
+        "filename": "google-results.json"
+      },
+      "next": [],
+      "position": { "x": 250, "y": 750 }
+    }
+  ]
+}

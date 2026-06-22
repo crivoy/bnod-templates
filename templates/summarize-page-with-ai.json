@@ -1,0 +1,90 @@
+{
+  "format": "autima-workflow",
+  "formatVersion": 1,
+  "name": "Summarize the active page with Claude (BYOK)",
+  "description": "Open a URL, capture body text, POST it to Anthropic's Messages API using env.ANTHROPIC_API_KEY, log the model's summary. Bring your own key; data never leaves your machine until the POST.",
+  "tags": ["ai", "summary", "anthropic", "byok"],
+  "steps": [
+    {
+      "id": "s1-trigger",
+      "type": "manual_trigger",
+      "name": "Manual",
+      "data": {
+        "inputs": [
+          { "name": "page_url", "type": "url", "label": "URL to summarize", "default": "https://en.wikipedia.org/wiki/Hummingbird" }
+        ],
+        "targetTab": "new"
+      },
+      "next": ["s2-nav"],
+      "position": { "x": 250, "y": 50 }
+    },
+    {
+      "id": "s2-nav",
+      "type": "navigate",
+      "name": "Open the page",
+      "data": { "url": "{{vars.input.page_url}}" },
+      "next": ["s3-wait"],
+      "position": { "x": 250, "y": 150 }
+    },
+    {
+      "id": "s3-wait",
+      "type": "wait_for",
+      "name": "Wait for body",
+      "data": { "selector": "body", "state": "visible", "timeoutMs": 15000 },
+      "next": ["s4-text"],
+      "position": { "x": 250, "y": 250 }
+    },
+    {
+      "id": "s4-text",
+      "type": "get_text",
+      "name": "Capture body text",
+      "data": { "selector": "body" },
+      "next": ["s5-prompt"],
+      "position": { "x": 250, "y": 350 }
+    },
+    {
+      "id": "s5-prompt",
+      "type": "set_variable",
+      "name": "Build prompt",
+      "data": {
+        "name": "prompt",
+        "value": "Summarize the following page in 5 bullet points:\n\n{{$('Capture body text').text}}"
+      },
+      "next": ["s6-ai"],
+      "position": { "x": 250, "y": 430 }
+    },
+    {
+      "id": "s6-ai",
+      "type": "http_request",
+      "name": "Ask Claude to summarize",
+      "data": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "headers": [
+          { "key": "x-api-key",         "value": "{{env.ANTHROPIC_API_KEY}}" },
+          { "key": "anthropic-version", "value": "2023-06-01" },
+          { "key": "content-type",      "value": "application/json" }
+        ],
+        "body": {
+          "type": "json",
+          "content": "{\"model\":\"claude-haiku-4-5-20251001\",\"max_tokens\":400,\"messages\":[{\"role\":\"user\",\"content\":{{json:vars.prompt}}}]}"
+        },
+        "timeoutMs": 30000,
+        "responseType": "json"
+      },
+      "next": ["s7-log"],
+      "position": { "x": 250, "y": 530 }
+    },
+    {
+      "id": "s7-log",
+      "type": "log_data",
+      "name": "Log summary",
+      "data": {
+        "source": "{{$('Ask Claude to summarize').body}}",
+        "label": "summary"
+      },
+      "next": [],
+      "position": { "x": 250, "y": 630 }
+    }
+  ]
+}

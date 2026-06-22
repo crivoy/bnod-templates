@@ -1,0 +1,135 @@
+[
+  {
+    "slug": "hn-extract-headlines",
+    "title": "Hacker News — top headlines to CSV",
+    "description": "Open news.ycombinator.com, scrape the top story rows (title + url), download as CSV.",
+    "category": "scraping",
+    "author": "autima",
+    "updatedAt": 1781641190057,
+    "tags": ["hn", "scrape", "csv"],
+    "blockTypes": ["manual_trigger", "navigate", "wait_for", "scrape_list", "export_data"],
+    "appliesToUrls": ["https://news.ycombinator.com/*"]
+  },
+  {
+    "slug": "google-search-export",
+    "title": "Google search — extract results to JSON",
+    "description": "Type a query into Google Search, scrape result titles and URLs, download as JSON.",
+    "category": "scraping",
+    "author": "autima",
+    "updatedAt": 1781641190057,
+    "tags": ["google", "search", "json"],
+    "blockTypes": ["manual_trigger", "navigate", "input", "press_key", "wait_for", "scrape_list", "export_data"],
+    "appliesToUrls": ["https://www.google.com/*"]
+  },
+  {
+    "slug": "wikipedia-article-text",
+    "title": "Wikipedia — capture article intro",
+    "description": "Open a Wikipedia article URL, capture the article title (h1) and the first body paragraph, log both. Selectors are stable across all language editions.",
+    "category": "scraping",
+    "author": "autima",
+    "updatedAt": 1781641190057,
+    "tags": ["wikipedia", "scrape", "research"],
+    "blockTypes": ["manual_trigger", "navigate", "wait_for", "get_text", "log_data"],
+    "appliesToUrls": ["https://*.wikipedia.org/*"]
+  },
+  {
+    "slug": "github-repo-info",
+    "title": "GitHub repo — stars / forks / issues",
+    "description": "Hit api.github.com for a given owner/repo and log stars, forks, open issues. Uses the public REST API (no auth needed for read).",
+    "category": "scraping",
+    "author": "autima",
+    "updatedAt": 1781641190057,
+    "tags": ["github", "api", "stars"],
+    "blockTypes": ["manual_trigger", "http_request", "log_data"]
+  },
+  {
+    "slug": "fill-typeform-from-env",
+    "title": "Fill a Typeform — email + name from env",
+    "description": "Open a Typeform URL stored in env.TYPEFORM_URL, fill name and email fields from env variables, advance.",
+    "category": "forms",
+    "author": "autima",
+    "updatedAt": 1781641190057,
+    "tags": ["forms", "typeform", "env"],
+    "blockTypes": ["manual_trigger", "navigate", "wait_for", "input", "press_key"]
+  },
+  {
+    "slug": "multi-tab-link-snapshot",
+    "title": "Open 3 tabs, capture each page H1",
+    "description": "Open three URLs in separate new tabs, capture each page's H1 text into the log. Tabs stay open so you can keep working.",
+    "category": "tabs",
+    "author": "autima",
+    "updatedAt": 1781641190057,
+    "tags": ["multi-tab", "snapshot", "h1"],
+    "blockTypes": ["manual_trigger", "new_tab", "wait_for", "get_text", "log_data"]
+  },
+  {
+    "slug": "open-bookmarks-grid",
+    "title": "Open a list of URLs as a tab grid",
+    "description": "Open the canonical 'morning links' set as a 4-tab fan-out from a comma-separated URL list.",
+    "category": "tabs",
+    "author": "autima",
+    "updatedAt": 1781641190057,
+    "tags": ["tabs", "morning", "grid"],
+    "blockTypes": ["manual_trigger", "new_tab"]
+  },
+  {
+    "slug": "screenshot-each-of-urls",
+    "title": "Screenshot two URLs to disk",
+    "description": "Open two URLs in new tabs, capture each as PNG, save to disk. Tabs stay open. Adapt the URL list to your monitoring set.",
+    "category": "tabs",
+    "author": "autima",
+    "updatedAt": 1781641190057,
+    "tags": ["screenshot", "monitoring", "tabs"],
+    "blockTypes": ["manual_trigger", "new_tab", "wait_for", "take_screenshot", "save_file"]
+  },
+  {
+    "slug": "json-feed-to-csv",
+    "title": "JSON feed → CSV exporter",
+    "description": "Fetch a JSON endpoint that returns an array, download as CSV. Default is jsonplaceholder posts (stable demo endpoint, no auth).",
+    "category": "data",
+    "author": "autima",
+    "updatedAt": 1781641190057,
+    "tags": ["json", "csv", "etl"],
+    "blockTypes": ["manual_trigger", "http_request", "export_data"]
+  },
+  {
+    "slug": "daily-http-uptime-notification",
+    "title": "Daily uptime check with desktop notification",
+    "description": "Every morning at 9:00 ping a URL via HTTP GET, show a desktop notification with the status code.",
+    "category": "automation",
+    "author": "autima",
+    "updatedAt": 1781641190057,
+    "tags": ["cron", "uptime", "notification"],
+    "blockTypes": ["schedule_trigger", "http_request", "notification"]
+  },
+  {
+    "slug": "daily-crypto-price-notify",
+    "title": "Daily BTC + ETH price → desktop notification",
+    "description": "Every morning at 9:00 hit CoinGecko's public price endpoint and show a desktop notification with BTC and ETH USD prices. No API key, no auth.",
+    "category": "automation",
+    "author": "autima",
+    "updatedAt": 1781641190057,
+    "tags": ["cron", "crypto", "notification"],
+    "blockTypes": ["schedule_trigger", "http_request", "notification"]
+  },
+  {
+    "slug": "hourly-rss-check-notify",
+    "title": "Hourly RSS check with notification",
+    "description": "Every hour pull a JSON-feed endpoint (Hacker News best-stories is the default) and pop a desktop notification with the latest item ID. Adapt the endpoint to your feed.",
+    "category": "automation",
+    "author": "autima",
+    "updatedAt": 1781641190057,
+    "tags": ["cron", "rss", "monitor"],
+    "blockTypes": ["schedule_trigger", "http_request", "notification"]
+  },
+  {
+    "slug": "summarize-page-with-ai",
+    "title": "Summarize the active page with Claude (BYOK)",
+    "description": "Open a URL, capture body text, POST it to Anthropic's Messages API using env.ANTHROPIC_API_KEY, log the model's summary. Bring your own key; data never leaves your machine until the POST.",
+    "category": "ai",
+    "author": "autima",
+    "updatedAt": 1781641190057,
+    "tags": ["ai", "summary", "anthropic", "byok"],
+    "blockTypes": ["manual_trigger", "navigate", "wait_for", "get_text", "set_variable", "http_request", "log_data"]
+  }
+]
