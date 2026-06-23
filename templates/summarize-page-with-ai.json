@@ -1,5 +1,5 @@
 {
-  "format": "autima-workflow",
+  "format": "bnod-workflow",
   "formatVersion": 1,
   "name": "Summarize the active page with Claude (BYOK)",
   "description": "Open a URL, capture body text, POST it to Anthropic's Messages API using env.ANTHROPIC_API_KEY, log the model's summary. Bring your own key; data never leaves your machine until the POST.",

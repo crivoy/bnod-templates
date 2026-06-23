@@ -1,5 +1,5 @@
 {
-  "format": "autima-workflow",
+  "format": "bnod-workflow",
   "formatVersion": 1,
   "name": "Open a list of URLs as a tab grid",
   "description": "Open the canonical 'morning links' set as a 4-tab fan-out from a comma-separated URL list.",

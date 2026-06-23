@@ -1,5 +1,5 @@
 {
-  "format": "autima-workflow",
+  "format": "bnod-workflow",
   "formatVersion": 1,
   "name": "Google search — extract results to JSON",
   "description": "Type a query into Google Search, scrape result titles and URLs, download as JSON.",

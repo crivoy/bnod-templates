@@ -1,5 +1,5 @@
 {
-  "format": "autima-workflow",
+  "format": "bnod-workflow",
   "formatVersion": 1,
   "name": "Hourly RSS check with notification",
   "description": "Every hour pull a JSON-feed endpoint (Hacker News best-stories is the default) and pop a desktop notification with the latest item ID. Adapt the endpoint to your feed.",

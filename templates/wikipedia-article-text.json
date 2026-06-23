@@ -1,5 +1,5 @@
 {
-  "format": "autima-workflow",
+  "format": "bnod-workflow",
   "formatVersion": 1,
   "name": "Wikipedia — capture article intro",
   "description": "Open a Wikipedia article URL, capture the article title (h1) and the first body paragraph, log both. Selectors are stable across all language editions.",

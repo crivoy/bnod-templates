@@ -1,5 +1,5 @@
 {
-  "format": "autima-workflow",
+  "format": "bnod-workflow",
   "formatVersion": 1,
   "name": "GitHub repo — stars / forks / issues",
   "description": "Hit api.github.com for a given owner/repo and log stars, forks, open issues. Uses the public REST API (no auth needed for read).",

@@ -1,5 +1,5 @@
 {
-  "format": "autima-workflow",
+  "format": "bnod-workflow",
   "formatVersion": 1,
   "name": "Daily uptime check with desktop notification",
   "description": "Every morning at 9:00 ping a URL via HTTP GET, show a desktop notification with the status code.",

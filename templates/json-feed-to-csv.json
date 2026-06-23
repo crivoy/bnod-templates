@@ -1,5 +1,5 @@
 {
-  "format": "autima-workflow",
+  "format": "bnod-workflow",
   "formatVersion": 1,
   "name": "JSON feed → CSV exporter",
   "description": "Fetch a JSON endpoint that returns an array, download as CSV. Default is jsonplaceholder posts (stable demo endpoint, no auth).",

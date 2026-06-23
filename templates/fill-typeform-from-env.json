@@ -1,5 +1,5 @@
 {
-  "format": "autima-workflow",
+  "format": "bnod-workflow",
   "formatVersion": 1,
   "name": "Fill a Typeform — email + name from env",
   "description": "Open a Typeform URL stored in env.TYPEFORM_URL, fill name and email fields from env variables, advance.",

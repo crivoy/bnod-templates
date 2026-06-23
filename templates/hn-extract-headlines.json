@@ -1,5 +1,5 @@
 {
-  "format": "autima-workflow",
+  "format": "bnod-workflow",
   "formatVersion": 1,
   "name": "Hacker News — top headlines to CSV",
   "description": "Open news.ycombinator.com, scrape the top story rows (title + url), download as CSV.",

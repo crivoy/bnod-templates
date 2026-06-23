@@ -1,5 +1,5 @@
 {
-  "format": "autima-workflow",
+  "format": "bnod-workflow",
   "formatVersion": 1,
   "name": "Daily BTC + ETH price → desktop notification",
   "description": "Every morning at 9:00 hit CoinGecko's public price endpoint and show a desktop notification with BTC and ETH USD prices. No API key, no auth.",

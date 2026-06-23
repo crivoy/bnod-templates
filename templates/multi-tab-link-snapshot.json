@@ -1,5 +1,5 @@
 {
-  "format": "autima-workflow",
+  "format": "bnod-workflow",
   "formatVersion": 1,
   "name": "Open 3 tabs, capture each page H1",
   "description": "Open three URLs in separate new tabs, capture each page's H1 text into the log. Tabs stay open so you can keep working.",
